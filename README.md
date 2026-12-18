@@ -102,7 +102,7 @@ You need Node 24+, npm 11 and Docker Desktop running.
 
 ```sh
 npm install
-cp apps/backend/.env.example apps/backend/.env
+cp apps/backend/.env.example apps/backend/.env # then fill in the three secrets
 cp apps/web/.env.example apps/web/.env.local
 npm run db:up
 npm run db:migrate

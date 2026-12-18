@@ -18,7 +18,7 @@
     "db:seed": "turbo run db:seed"
   },
   "devDependencies": {
-    "prettier": "3.9.10",
+    "prettier": "3.10.2",
     "turbo": "^2.11.14",
     "typescript": "7.0.2"
   },

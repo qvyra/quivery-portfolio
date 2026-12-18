@@ -4,6 +4,7 @@ import request from 'supertest';
 import { AppModule } from '../../src/app.module.js';
 import { configureApp } from '../../src/app.setup.js';
 import { hashPassword } from '../../src/admin/auth/password.js';
+import { Prisma } from '../../src/generated/prisma/client.js';
 import { PrismaService } from '../../src/prisma/prisma.service.js';
 
 const ADMIN_SECRET = 'db-test-admin-secret-0123456789abcdefgh';
@@ -19,21 +20,10 @@ export function assertLocalDatabase() {
   }
 }
 
-// every content table, never _prisma_migrations
-const tables = [
-  'AdminSession',
-  'AdminUser',
-  'ContactMessage',
-  'Testimonial',
-  'Section',
-  'Project',
-  'Stat',
-  'Skill',
-  'Service',
-  'ContactLink',
-  'Profile',
-  'Media',
-];
+// every model's table, never _prisma_migrations. Read from the schema, since
+// a hand-kept list missed Page when it was added. Models keep their own names
+// as table names (no @@map in schema.prisma)
+const tables = Object.values(Prisma.ModelName);
 
 /** Empties every table, so the next suite (or CI's seed) starts clean */
 export async function emptyDatabase(db: PrismaService) {

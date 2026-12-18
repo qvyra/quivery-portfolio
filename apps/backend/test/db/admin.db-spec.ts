@@ -1,5 +1,6 @@
 import type { INestApplication } from '@nestjs/common';
 import request from 'supertest';
+import { Prisma } from '../../src/generated/prisma/client.js';
 import { emptyDatabase, startApp } from './setup.js';
 
 type Started = Awaited<ReturnType<typeof startApp>>;
@@ -412,6 +413,21 @@ describe('admin content (database)', () => {
         .get(path)
         .set('x-admin-secret', 'db-test-admin-secret-0123456789abcdefgh')
         .expect(401);
+    }
+  });
+
+  it('empties every table between tests, pages included', async () => {
+    await db.page.create({
+      data: { slug: 'left-over', title: 'Left over', seoDescription: 'Old' },
+    });
+
+    await emptyDatabase(db);
+
+    for (const table of Object.values(Prisma.ModelName)) {
+      const [{ rows }] = await db.$queryRawUnsafe<{ rows: number }[]>(
+        `SELECT count(*)::int AS rows FROM "${table}"`,
+      );
+      expect({ table, rows }).toEqual({ table, rows: 0 });
     }
   });
 });

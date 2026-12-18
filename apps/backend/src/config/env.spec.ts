@@ -93,6 +93,44 @@ describe('validateEnv', () => {
     ).not.toThrow();
   });
 
+  describe('an empty line in .env', () => {
+    const message = (config: Record<string, unknown>) => {
+      try {
+        validateEnv(config);
+      } catch (error) {
+        return (error as Error).message;
+      }
+      return '';
+    };
+
+    it('says the variable is empty, not that it is too short', () => {
+      const text = message({ DATABASE_URL, REVALIDATE_SECRET: '' });
+      expect(text).toMatch(/REVALIDATE_SECRET is empty/);
+      expect(text).toMatch(/delete the line/);
+      expect(text).not.toMatch(/Too small/);
+    });
+
+    it('names every empty variable at once', () => {
+      const text = message({
+        DATABASE_URL,
+        GITHUB_DEPLOY_TOKEN: '',
+        DISCORD_WEBHOOK_URL: '',
+      });
+      expect(text).toMatch(/GITHUB_DEPLOY_TOKEN is empty/);
+      expect(text).toMatch(/DISCORD_WEBHOOK_URL is empty/);
+    });
+
+    it('covers required variables too', () => {
+      expect(message({ DATABASE_URL: '' })).toMatch(/DATABASE_URL is empty/);
+    });
+
+    it('ignores variables the API does not read', () => {
+      expect(() =>
+        validateEnv({ DATABASE_URL, ADMIN_PASSWORD: '' }),
+      ).not.toThrow();
+    });
+  });
+
   describe('DISCORD_WEBHOOK_URL', () => {
     const webhook = 'https://discord.com/api/webhooks/123456789/abc_DEF-123';
 

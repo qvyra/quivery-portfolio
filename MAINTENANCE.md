@@ -94,7 +94,7 @@ Hobby is for non-commercial use only. The site is a portfolio for job hunting to
 ## Known constraints
 
 - **ESLint stays on 9:** the React and a11y lint plugins don't support ESLint 10 yet. Dependabot ignores ESLint majors. Check the plugins now and then, and remove the ignore when they do
-- **typescript-eslint stays below 8.72 (on 8.71.2):** 8.72 lets npm hoist `ts-api-utils` next to TypeScript 7 and ESLint crashes. Dependabot opens a pull request for each new release, and a green lint step means it's fixed
+- **Two audit findings wait on upstream:** `effect` (high) comes from `@prisma/config`, which pins 3.20.0, and minimatch 11.0.9 (low, dev only) from `@nestjs/cli`, which pins it. Don't add npm overrides for them. When Dependabot bumps `prisma` or `@nestjs/cli`, run `npm audit` after the merge and drop the finding from this list once it's gone
 - **TypeScript 6 in two places:** the backend (for the Nest CLI) and `packages/eslint-config` (for typescript-eslint) need the TypeScript JS API, which 7 doesn't ship. Dependabot ignores TypeScript majors, so a new major (for the root too) is a manual update
 
 CONTRIBUTING.md, Known constraints, has the background.

@@ -155,5 +155,6 @@ Commits follow Conventional Commits:
 To revisit once upstream catches up. Dependabot opens update pull requests every Monday, and [MAINTENANCE.md](MAINTENANCE.md) says how they're grouped and which are held back:
 
 - **ESLint is pinned to 9:** `eslint-plugin-react`, `eslint-plugin-jsx-a11y` and `eslint-plugin-import` don't support ESLint 10 yet
-- **`typescript-eslint` stays below 8.72 (on 8.71.2):** 8.72 lets npm hoist `ts-api-utils` to the root, where it loads TypeScript 7 instead of the TS 6 alias and ESLint crashes ("reading 'Intrinsic'")
+- **`npm audit` reports `effect` (high) through Prisma:** `@prisma/config` pins `effect` 3.20.0, which has a regex denial-of-service advisory. It only runs inside the Prisma CLI on this repo's own config, so it waits for a Prisma release instead of an npm override
+- **`npm audit` reports minimatch (low, dev only) through the Nest CLI:** `@nestjs/cli` pins minimatch 11.0.9. It waits for a Nest CLI release
 - **`tsconfck` (through `vite-tsconfig-paths`) declares TypeScript ^5 as a peer:** npm reports a peer warning for it, which is harmless

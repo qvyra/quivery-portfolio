@@ -19,7 +19,7 @@
   },
   "devDependencies": {
     "prettier": "3.10.2",
-    "turbo": "^2.11.14",
+    "turbo": "^2.11.17",
     "typescript": "7.0.2"
   },
   "overrides": {
